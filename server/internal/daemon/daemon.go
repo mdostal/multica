@@ -8749,6 +8749,9 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 		AgentID:     task.AgentID,
 		AgentName:   task.Agent.Name,
 		WorkDir:     env.WorkDir,
+		// Branch naming only; ownership stays with WorkspaceID/TaskID/AgentID.
+		IssueIdentifier: task.IssueIdentifier,
+		IssueTitle:      task.IssueTitle,
 	})
 	defer d.clearActiveRepoCheckoutTask(agentToken)
 
