@@ -63,22 +63,18 @@ func TestBuildCursorArgsMinimal(t *testing.T) {
 	}
 }
 
-func TestBuildCursorArgsIgnoresSystemPromptAndMaxTurns(t *testing.T) {
+func TestBuildCursorArgsIgnoresSystemPrompt(t *testing.T) {
 	t.Parallel()
 
-	// cursor-agent CLI does not support --system-prompt or --max-turns;
-	// verify they are NOT emitted even when set in ExecOptions.
+	// cursor-agent CLI does not support --system-prompt;
+	// verify it is NOT emitted even when set in ExecOptions.
 	args := buildCursorArgs(ExecOptions{
 		SystemPrompt: "You are helpful",
-		MaxTurns:     5,
 	}, slog.Default())
 
 	for _, a := range args {
 		if a == "--system-prompt" {
 			t.Fatalf("unexpected --system-prompt in args: %v", args)
-		}
-		if a == "--max-turns" {
-			t.Fatalf("unexpected --max-turns in args: %v", args)
 		}
 	}
 }

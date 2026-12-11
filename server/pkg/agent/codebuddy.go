@@ -79,9 +79,6 @@ func buildCodebuddyArgs(opts ExecOptions, logger *slog.Logger) []string {
 	if opts.ThinkingLevel != "" {
 		args = append(args, "--effort", opts.ThinkingLevel)
 	}
-	if opts.MaxTurns > 0 {
-		args = append(args, "--max-turns", fmt.Sprintf("%d", opts.MaxTurns))
-	}
 	if opts.SystemPrompt != "" {
 		args = append(args, "--append-system-prompt", opts.SystemPrompt)
 	}
