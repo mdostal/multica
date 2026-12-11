@@ -1044,7 +1044,7 @@ func buildCursorArgs(opts ExecOptions, logger *slog.Logger) []string {
 	if opts.Model != "" {
 		args = append(args, "--model", opts.Model)
 	}
-	// NOTE: cursor-agent CLI does not support --system-prompt or --max-turns.
+	// NOTE: cursor-agent CLI does not support --system-prompt.
 	// Instructions are injected via AGENTS.md and .cursor/skills/ files instead.
 	if opts.ResumeSessionID != "" {
 		args = append(args, "--resume", opts.ResumeSessionID)
