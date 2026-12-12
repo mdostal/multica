@@ -91,9 +91,6 @@ func (b *codeartsBackend) Execute(ctx context.Context, prompt string, opts ExecO
 	// CodeArts's `run` subcommand has no --prompt flag. The runtime brief reaches
 	// the agent through the per-task AGENTS.md the daemon writes into the
 	// workdir, and the task prompt is delivered on stdin below.
-	if opts.MaxTurns > 0 {
-		b.cfg.Logger.Warn("codearts does not support --max-turns; ignoring", "maxTurns", opts.MaxTurns)
-	}
 	if opts.ResumeSessionID != "" {
 		args = append(args, "--session", opts.ResumeSessionID)
 	}

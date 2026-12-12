@@ -17,7 +17,6 @@ func TestBuildCodebuddyArgs_Basic(t *testing.T) {
 
 	args := buildCodebuddyArgs(ExecOptions{
 		Model:        "claude-sonnet-4-20250514",
-		MaxTurns:     25,
 		SystemPrompt: "You are an agent.",
 	}, slog.Default())
 
@@ -29,7 +28,6 @@ func TestBuildCodebuddyArgs_Basic(t *testing.T) {
 		"--permission-mode", "bypassPermissions",
 		"--disallowedTools", "AskUserQuestion", "EnterPlanMode", "ExitPlanMode",
 		"--model", "claude-sonnet-4-20250514",
-		"--max-turns", "25",
 		"--append-system-prompt", "You are an agent.",
 	}
 

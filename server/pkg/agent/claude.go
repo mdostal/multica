@@ -1106,9 +1106,6 @@ func buildClaudeArgs(opts ExecOptions, logger *slog.Logger) []string {
 		// the launch line readable in `agent command` logs.
 		args = append(args, "--effort", opts.ThinkingLevel)
 	}
-	if opts.MaxTurns > 0 {
-		args = append(args, "--max-turns", fmt.Sprintf("%d", opts.MaxTurns))
-	}
 	// SystemPrompt is intentionally not forwarded as --append-system-prompt:
 	// Claude Code loads the per-task CLAUDE.md the daemon writes into the
 	// workdir, so inlining the same runtime brief would duplicate it on every

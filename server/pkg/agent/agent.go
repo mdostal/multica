@@ -37,9 +37,12 @@ type ExecOptions struct {
 	//
 	// A backend must therefore NOT assume this is populated, and adding a new
 	// backend that only reads SystemPrompt will silently receive nothing.
-	SystemPrompt              string
-	ThreadName                string
-	MaxTurns                  int
+	SystemPrompt string
+	ThreadName   string
+	// Turn/step caps are intentionally not imposed by the harness; execution is
+	// bounded by the timeout guardrails below (Timeout, SemanticInactivityTimeout,
+	// IdleWatchdogTimeout, HandshakeTimeout). Operators who explicitly want a
+	// provider-specific turn cap (e.g. Claude's --max-turns) can pass it via CustomArgs.
 	Timeout                   time.Duration
 	SemanticInactivityTimeout time.Duration
 	// FirstTurnNoProgressTimeout optionally overrides the Codex first-turn

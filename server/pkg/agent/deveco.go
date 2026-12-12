@@ -110,9 +110,6 @@ func (b *devecoBackend) Execute(ctx context.Context, prompt string, opts ExecOpt
 	// DevEco's `run` subcommand has no --prompt flag, so SystemPrompt is
 	// intentionally not forwarded; system context is delivered via the
 	// per-task AGENTS.md the daemon writes for deveco.
-	if opts.MaxTurns > 0 {
-		b.cfg.Logger.Warn("deveco does not support --max-turns; ignoring", "maxTurns", opts.MaxTurns)
-	}
 	if opts.ResumeSessionID != "" {
 		args = append(args, "--session", opts.ResumeSessionID)
 	}
